@@ -1,0 +1,12 @@
+from django.urls import path
+from apps.orders.views import (
+    OrderListCreateView, OrderDetailView, CancelOrderView,
+    RestaurantOrderStatusUpdateView
+)
+
+urlpatterns = [
+    path('', OrderListCreateView.as_view(), name='order-list-create'),
+    path('<int:pk>/', OrderDetailView.as_view(), name='order-detail'),
+    path('<int:pk>/cancel/', CancelOrderView.as_view(), name='order-cancel'),
+    path('<int:pk>/status/', RestaurantOrderStatusUpdateView.as_view(), name='order-status-update'),
+]
